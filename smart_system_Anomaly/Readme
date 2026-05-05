@@ -1,0 +1,27 @@
+System Monitoring & Anomaly Detection Dashboard
+
+A real-time system monitoring and anomaly detection dashboard built using R, Shiny, and Machine Learning.
+The project continuously collects live system metrics from macOS, performs feature engineering, 
+detects anomalies using Isolation Forest, and visualizes everything through an interactive dashboard.
+
+
+###Features
+   Real-time CPU monitoring
+   Memory usage tracking
+  System load monitoring
+  Process monitoring
+  Feature engineering pipeline
+  Anomaly detection using Isolation Forest
+  Live Shiny dashboard
+  CSV-based streaming data pipeline
+  Health score generation
+  Rolling average analysis
+
+#install.packages("shiny")
+#install.packages("ggplot2")
+#install.packages("data.table")
+#install.packages("isotree")
+
+#plateform:where develop check 
+        Studio R
+        Macos

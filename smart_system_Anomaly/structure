@@ -1,0 +1,13 @@
+project/
+│
+├── metrics_pro.R
+├── feature_engineering.R
+├── anomaly_model.R
+├── sourcerunner.R
+│
+├── data/
+│   ├── mac_live_logs_pro.csv
+│   ├── features.csv
+│   └── anomaly_results.csv
+│
+└── README.md
