@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Anomaly Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header>
+            <h1>System Anomaly Dashboard</h1>
+            <div id="connection-status" class="status connected">Connecting...</div>
+        </header>
+
+        <!-- Top Level Stats (Cards) -->
+        <section class="top-stats">
+            <div class="card stat-card">
+                <h3>CPU Usage</h3>
+                <h2 id="cpu-value">--%</h2>
+                <div class="progress-bar"><div id="cpu-bar" class="fill"></div></div>
+            </div>
+            <div class="card stat-card">
+                <h3>Memory Usage</h3>
+                <h2 id="mem-value">--%</h2>
+                <div class="progress-bar"><div id="mem-bar" class="fill"></div></div>
+            </div>
+            <div class="card stat-card">
+                <h3>System Load</h3>
+                <h2 id="load-value">--</h2>
+            </div>
+            <div class="card stat-card">
+                <h3>System Health</h3>
+                <h2 id="health-value">--/100</h2>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="main-grid">
+            
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="card chart-card">
+                    <h3>CPU Usage Over Time</h3>
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h3>Memory Usage Over Time</h3>
+                    <canvas id="memChart"></canvas>
+                </div>
+                <div class="card chart-card">
+                    <h3>GPU Utilization Over Time</h3>
+                    <div id="gpu-placeholder" class="placeholder-text">GPU tracking not supported on this device.</div>
+                    <canvas id="gpuChart" style="display: none;"></canvas>
+                </div>
+            </section>
+
+            <!-- Processes & Anomalies Section -->
+            <section class="side-panel">
+                
+                <!-- Anomaly Alert Panel -->
+                <div class="card anomaly-card" id="anomaly-panel">
+                    <h3>Recent Anomalies</h3>
+                    <div id="anomaly-content" class="anomaly-content normal">
+                        <p>No anomalies detected.</p>
+                    </div>
+                </div>
+
+                <!-- Top Applications -->
+                <div class="card list-card">
+                    <h3>Top CPU Consumers</h3>
+                    <ul id="top-cpu-list" class="app-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+
+                <div class="card list-card">
+                    <h3>Top Memory Consumers</h3>
+                    <ul id="top-mem-list" class="app-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+                
+            </section>
+        </div>
+
+        <!-- Selected Application Detail Modal / Overlay -->
+        <div id="app-modal" class="modal hidden">
+            <div class="modal-content card">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h2 id="modal-app-name">Application Details</h2>
+                <div class="app-detail-grid">
+                    <div>
+                        <h4>PIDs</h4>
+                        <p id="modal-app-pids">--</p>
+                    </div>
+                    <div>
+                        <h4>CPU Usage</h4>
+                        <p id="modal-app-cpu">--%</p>
+                    </div>
+                    <div>
+                        <h4>Memory Usage</h4>
+                        <p id="modal-app-mem">--</p>
+                    </div>
+                    <div>
+                        <h4>Threads</h4>
+                        <p id="modal-app-threads">--</p>
+                    </div>
+                    <div>
+                        <h4>Disk Read</h4>
+                        <p id="modal-app-read">--</p>
+                    </div>
+                    <div>
+                        <h4>Disk Write</h4>
+                        <p id="modal-app-write">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Audio Alert (Optional) -->
+    <audio id="alert-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-software-interface-back-2575.mp3" preload="auto"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
